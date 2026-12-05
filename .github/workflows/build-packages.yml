@@ -67,7 +67,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 200
     container:
-      image: ghcr.io/slimulv1/arisa-build@sha256:7da52984deef7b7695a0079274a8e001458a6d118159ea431ea58999274fdb0d
+      image: ghcr.io/slimulv1/arisa-build@sha256:196d096b92566212281f3a51678601a1e90be6dbd98e7f3f42d3a32fde6f96b4
     strategy:
       fail-fast: false
       matrix:
