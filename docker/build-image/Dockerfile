@@ -10,7 +10,7 @@
 # upstream digest on a daily schedule and opens a bump PR when it changes.
 # Bump deliberately, e.g.:
 #   docker manifest inspect cachyos/cachyos-v3:latest
-FROM cachyos/cachyos-v3@sha256:b5fce51e717e49c17cf45bbe615bd740239921e891ab6fa9661cbfcac0d8165f
+FROM cachyos/cachyos-v3@sha256:5092e3c875a5db3441029fa34bd94eaf8503a5c0a1f6d20d8aeaceb7762d254a
 
 # Build config baked into the image (previously downloaded from
 # raw.githubusercontent.com at job runtime). Sources: CachyOS/docker-makepkg
