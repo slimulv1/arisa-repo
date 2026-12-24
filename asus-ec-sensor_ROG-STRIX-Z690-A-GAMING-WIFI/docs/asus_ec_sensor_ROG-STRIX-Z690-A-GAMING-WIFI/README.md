@@ -5,7 +5,7 @@ Bộ tài liệu, patch upstream và bằng chứng đo đạc cho cảm biến 
 
 > Thư mục này chứa tài liệu + bằng chứng + patch, **không phải gói pacman** nên không
 > được thêm vào `packages.txt` và không tham gia CI build package của repo.
-> Bản cài qua pacman là gói local `asus-ec-sensors-ddr5-dkms/`: DKMS driver + tự động
+> Bản cài qua pacman là gói local `asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI/` (thay tên cũ `asus-ec-sensors-ddr5-dkms`): DKMS driver + tự động
 > nạp `asus_ec_sensors` và `nct6775` + cấu hình `lm_sensors` cho mainboard này.
 
 ## Phần cứng / môi trường (`verified`)

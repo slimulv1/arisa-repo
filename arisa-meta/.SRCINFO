@@ -1,13 +1,13 @@
 pkgbase = arisa-meta
 	pkgdesc = Arisa meta package — toàn bộ đội hình AUR của Arisa (dwm bar, rice, work)
 	pkgver = 1
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/slimulv1/arisa-repo
 	arch = any
 	license = MIT
 	optdepends = amethyst-mod-manager: game mod manager
 	optdepends = anifetch-cli: anime-style neofetch
-	optdepends = asus-ec-sensors-ddr5-dkms: ASUS Z690-A Gaming WiFi DDR5 EC hwmon + nct6775 config
+	optdepends = asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI: ASUS Z690-A Gaming WiFi DDR5 EC hwmon + nct6775 config
 	optdepends = betterlockscreen: lock screen
 	optdepends = bibata-cursor-theme: mouse cursors
 	optdepends = code-marketplace: VS Code marketplace

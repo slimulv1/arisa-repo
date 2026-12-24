@@ -1,8 +1,8 @@
-pkgbase = asus-ec-sensors-ddr5-dkms
+pkgbase = asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI
 	pkgdesc = ACPI EC hwmon driver for ASUS ROG STRIX Z690-A GAMING WIFI (DDR5) with nct6775 auto-config (DKMS)
 	pkgver = 1.3
-	pkgrel = 2
-	url = https://github.com/slimulv1/arisa-repo/tree/main/asus-ec-sensors-ddr5-dkms
+	pkgrel = 1
+	url = https://github.com/slimulv1/arisa-repo/tree/main/asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI
 	arch = x86_64
 	license = GPL-2.0-or-later
 	depends = dkms
@@ -12,6 +12,8 @@ pkgbase = asus-ec-sensors-ddr5-dkms
 	optdepends = linux-cachyos-lts-headers: kernel headers for linux-cachyos-lts
 	provides = asus-ec-sensors-ddr5=1.3
 	conflicts = asus-ec-sensors-ddr5
+	conflicts = asus-ec-sensors-ddr5-dkms
+	replaces = asus-ec-sensors-ddr5-dkms
 	backup = etc/sensors.d/asus-z690.conf
 	source = asus-ec-sensors.c
 	source = dkms.conf
@@ -26,4 +28,4 @@ pkgbase = asus-ec-sensors-ddr5-dkms
 	sha256sums = 0f3437cc58984cf4c809916512e266b01773df0b1fa4085243c3fe1a8022da79
 	sha256sums = be62ed7cff83326735e1a7a7f4452828f1447065c727227deaa242cb64e95f8c
 
-pkgname = asus-ec-sensors-ddr5-dkms
+pkgname = asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI

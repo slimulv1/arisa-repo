@@ -25,7 +25,7 @@ brave-origin-bin
 # --- Self-maintained packages (local:) ---
 local: linux-arisa
 local: arisa-meta
-local: asus-ec-sensors-ddr5-dkms
+local: asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI
 local: ttf-ms-win11-base
 local: zalo-for-linux-bin
 local: anifetch-cli

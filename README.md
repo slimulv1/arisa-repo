@@ -162,7 +162,7 @@ packages.txt
 | --------------------- | ------------------------------------------------------------ |
 | `linux-arisa`         | Kernel Liquorix (giữ 100% patch/config upstream `linux-lqx`, PDS scheduler, ZEN patches, localversion `-arisa`; gói `-headers`/`-docs`) |
 | `arisa-meta`          | Meta-package: cài toàn bộ đội hình                          |
-| `asus-ec-sensors-ddr5-dkms` | ASUS ROG STRIX Z690-A GAMING WIFI (DDR5): DKMS EC hwmon + nct6775 auto-load/labels |
+| `asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI` | ASUS ROG STRIX Z690-A GAMING WIFI (DDR5): DKMS EC hwmon + nct6775 auto-load/labels |
 | `ttf-ms-win11-base`   | Font Windows 11 (Segoe UI, Consolas, Cascadia)               |
 | `zalo-for-linux-bin`  | Zalo client (Unofficial AppImage + ZaDark)                   |
 | `anifetch-cli`        | CLI fetch anime-inspired                                     |
