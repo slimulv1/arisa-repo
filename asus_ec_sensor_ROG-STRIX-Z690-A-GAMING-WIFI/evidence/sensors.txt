@@ -1,0 +1,8 @@
+asusec-isa-000a
+Adapter: ISA adapter
+Chipset:      +71.0°C  
+CPU Package:  +38.0°C  
+Motherboard:  +39.0°C  
+T_Sensor:         N/A  
+VRM:          +48.0°C  
+

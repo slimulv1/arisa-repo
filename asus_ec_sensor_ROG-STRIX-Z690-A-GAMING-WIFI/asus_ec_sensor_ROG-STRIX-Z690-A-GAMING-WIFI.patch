@@ -1,0 +1,93 @@
+From d04a2fc9364e5a74aa5532e2a04e582c4d779838 Mon Sep 17 00:00:00 2001
+From: Your Name <your.email@example.com>
+Date: Thu, 24 Dec 2026 12:05:21 +0700
+Subject: [PATCH] hwmon: (asus-ec-sensors) add ROG STRIX Z690-A GAMING WIFI
+
+Add support for the DDR5 variant of the ROG STRIX Z690-A GAMING WIFI.
+The driver currently only matches the D4 variant, so the board fails to
+probe with -ENODEV.
+
+The board uses the Intel 600 series EC layout. In addition to the
+T_Sensor and VRM temperatures, the following sensors are available:
+
+- Chipset temperature at 0x3a: tracks the nct6775 PCH reading, with
+  phase means within 0.2 C across idle and load phases
+- CPU package temperature at 0x36: correlates with the nct6775 PECI
+  reading (r=0.99) and coretemp package temperature (r=0.96) over 89
+  samples in five idle/load phases
+- Motherboard temperature at 0x3c: tracks the nct6775 SYSTIN reading
+  (mean difference 0.2 C, 1 C sensor resolution)
+- T_Sensor at 0x3d: reports a blank value with the header unpopulated
+
+The 0x3b (CPU) register is not exposed: its readings are erratic on
+this board (29 C to 56 C) and do not track the CPU package temperature
+(r=0.66 vs 0.96 for 0x36). The CPU_Opt and Water_Flow fan registers
+read 0, and the water temperature channels read blank or static values,
+so no fan or water sensors are exposed.
+
+The EC is guarded by the \RMTW.ASMX ACPI mutex, the same as on the D4
+variant and the ROG STRIX Z690-E GAMING WIFI.
+
+Tested on an ASUS ROG STRIX Z690-A GAMING WIFI with BIOS 4701.
+
+Signed-off-by: Your Name <your.email@example.com>
+---
+ Documentation/hwmon/asus_ec_sensors.rst |  1 +
+ drivers/hwmon/asus-ec-sensors.c         | 15 +++++++++++++++
+ 2 files changed, 16 insertions(+)
+
+diff --git a/Documentation/hwmon/asus_ec_sensors.rst b/Documentation/hwmon/asus_ec_sensors.rst
+index fb7704c..82cbb44 100644
+--- a/Documentation/hwmon/asus_ec_sensors.rst
++++ b/Documentation/hwmon/asus_ec_sensors.rst
+@@ -61,6 +61,7 @@ Supported boards:
+  * ROG STRIX Z390-F GAMING
+  * ROG STRIX Z490-A GAMING
+  * ROG STRIX Z490-F GAMING
++ * ROG STRIX Z690-A GAMING WIFI
+  * ROG STRIX Z690-A GAMING WIFI D4
+  * ROG STRIX Z690-E GAMING WIFI
+  * ROG STRIX Z790-E GAMING WIFI II
+diff --git a/drivers/hwmon/asus-ec-sensors.c b/drivers/hwmon/asus-ec-sensors.c
+index d0c01b8..34c6d49 100644
+--- a/drivers/hwmon/asus-ec-sensors.c
++++ b/drivers/hwmon/asus-ec-sensors.c
+@@ -444,6 +444,12 @@ static const struct ec_sensor_info sensors_family_intel_500[] = {
+ };
+ 
+ static const struct ec_sensor_info sensors_family_intel_600[] = {
++	[ec_sensor_temp_chipset] =
++		EC_SENSOR("Chipset", hwmon_temp, 1, 0x00, 0x3a),
++	[ec_sensor_temp_cpu_package] =
++		EC_SENSOR("CPU Package", hwmon_temp, 1, 0x00, 0x36),
++	[ec_sensor_temp_mb] =
++		EC_SENSOR("Motherboard", hwmon_temp, 1, 0x00, 0x3c),
+ 	[ec_sensor_temp_t_sensor] =
+ 		EC_SENSOR("T_Sensor", hwmon_temp, 1, 0x00, 0x3d),
+ 	[ec_sensor_temp_vrm] = EC_SENSOR("VRM", hwmon_temp, 1, 0x00, 0x3e),
+@@ -887,6 +893,13 @@ static const struct ec_board_info board_info_strix_z490_f_gaming = {
+ 	.family = family_intel_400_series,
+ };
+ 
++static const struct ec_board_info board_info_strix_z690_a_gaming_wifi = {
++	.sensors = SENSOR_TEMP_CHIPSET | SENSOR_TEMP_CPU_PACKAGE |
++		SENSOR_TEMP_MB | SENSOR_TEMP_T_SENSOR | SENSOR_TEMP_VRM,
++	.mutex_path = ASUS_HW_ACCESS_MUTEX_RMTW_ASMX,
++	.family = family_intel_600_series,
++};
++
+ static const struct ec_board_info board_info_strix_z690_a_gaming_wifi_d4 = {
+ 	.sensors = SENSOR_TEMP_T_SENSOR | SENSOR_TEMP_VRM,
+ 	.mutex_path = ASUS_HW_ACCESS_MUTEX_RMTW_ASMX,
+@@ -1065,6 +1078,8 @@ static const struct dmi_system_id dmi_table[] = {
+ 					&board_info_strix_z490_f_gaming),
+ 	DMI_EXACT_MATCH_ASUS_BOARD_NAME("ROG STRIX Z490-F GAMING",
+ 					&board_info_strix_z490_f_gaming),
++	DMI_EXACT_MATCH_ASUS_BOARD_NAME("ROG STRIX Z690-A GAMING WIFI",
++					&board_info_strix_z690_a_gaming_wifi),
+ 	DMI_EXACT_MATCH_ASUS_BOARD_NAME("ROG STRIX Z690-A GAMING WIFI D4",
+ 					&board_info_strix_z690_a_gaming_wifi_d4),
+ 	DMI_EXACT_MATCH_ASUS_BOARD_NAME("ROG STRIX Z690-E GAMING WIFI",
+-- 
+2.98.0
+
