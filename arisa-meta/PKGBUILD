@@ -2,7 +2,7 @@
 # Meta-package: installs the whole Arisa AUR fleet in one shot.
 pkgname=arisa-meta
 pkgver=1
-pkgrel=4
+pkgrel=5
 pkgdesc='Arisa meta package — toàn bộ đội hình AUR của Arisa (dwm bar, rice, work)'
 arch=('any')
 url='https://github.com/slimulv1/arisa-repo'
@@ -12,7 +12,7 @@ license=('MIT')
 optdepends=(
   'amethyst-mod-manager: game mod manager'
   'anifetch-cli: anime-style neofetch'
-  'asus-ec-sensors-ddr5-dkms: ASUS Z690-A Gaming WiFi DDR5 EC hwmon + nct6775 config'
+  'asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI: ASUS Z690-A Gaming WiFi DDR5 EC hwmon + nct6775 config'
   'betterlockscreen: lock screen'
   'bibata-cursor-theme: mouse cursors'
   'code-marketplace: VS Code marketplace'
