@@ -156,25 +156,24 @@ packages.txt
 
 ## Danh sách package
 
-**Local — tự maintain (11):**
+**Local — tự maintain (10):**
 
 | Package               | Mô tả                                                        |
 | --------------------- | ------------------------------------------------------------ |
 | `linux-arisa`         | Kernel Liquorix (giữ 100% patch/config upstream `linux-lqx`, PDS scheduler, ZEN patches, localversion `-arisa`; gói `-headers`/`-docs`) |
 | `arisa-meta`          | Meta-package: cài toàn bộ đội hình                          |
+| `asus-ec-sensors-ddr5-dkms` | ASUS ROG STRIX Z690-A GAMING WIFI (DDR5): DKMS EC hwmon + nct6775 auto-load/labels |
 | `ttf-ms-win11-base`   | Font Windows 11 (Segoe UI, Consolas, Cascadia)               |
-| `ventoy`              | USB multi-boot (packaging grub/edk2/ipxe, vendor patch)      |
 | `zalo-for-linux-bin`  | Zalo client (Unofficial AppImage + ZaDark)                   |
-| `lianli-linux-git`    | Fan/LED Lian Li Host Controller (udev rule, fix gtk3/webkit/npm/setuptools) |
 | `anifetch-cli`        | CLI fetch anime-inspired                                     |
 | `ttf-vietnamese-tcvn3`| Font tiếng Việt TCVN 6909 (`Vn*.ttf`, đóng băng)             |
 | `ttf-vietnamese-vni`  | Font tiếng Việt VNI (`VNI-*.ttf`, đóng băng)                 |
 | `catppuccin-fcitx5-git` | Theme Catppuccin cho fcitx5 (`*rounded`, đóng băng)        |
 | `qpwgraph`            | Nối/điều phối luồng audio PipeWire (đóng băng)               |
 
-**AUR — mirror tự động (20):**
+**AUR — mirror tự động (19):**
 
-`amethyst-mod-manager`, `betterlockscreen`, `bibata-cursor-theme`, `brave-origin-bin`, `code-marketplace`, `cozette-otb`, `discord-ptb`, `evdi-dkms`, `fcitx5-lotus-git`, `hw-probe`, `libdockapp`, `light`, `localsend`, `openrgb-git`, `python-libloot`, `python-pynput`, `python-pywal16`, `python-pywalfox`, `spoofdpi`, `visual-studio-code-bin`
+`amethyst-mod-manager`, `betterlockscreen`, `bibata-cursor-theme`, `brave-origin-bin`, `code-marketplace`, `cozette-otb`, `discord-ptb`, `evdi-dkms`, `fcitx5-lotus-git`, `hw-probe`, `libdockapp`, `light`, `localsend`, `python-libloot`, `python-pynput`, `python-pywal16`, `python-pywalfox`, `spoofdpi`, `visual-studio-code-bin`
 
 ## Fork cho riêng mình
 

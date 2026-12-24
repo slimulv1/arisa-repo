@@ -1,0 +1,29 @@
+pkgbase = asus-ec-sensors-ddr5-dkms
+	pkgdesc = ACPI EC hwmon driver for ASUS ROG STRIX Z690-A GAMING WIFI (DDR5) with nct6775 auto-config (DKMS)
+	pkgver = 1.3
+	pkgrel = 1
+	url = https://github.com/zeule/asus-ec-sensors
+	arch = x86_64
+	license = GPL-2.0-or-later
+	depends = dkms
+	depends = lm_sensors
+	optdepends = linux-arisa-headers: kernel headers for linux-arisa
+	optdepends = linux-cachyos-headers: kernel headers for linux-cachyos
+	optdepends = linux-cachyos-lts-headers: kernel headers for linux-cachyos-lts
+	provides = asus-ec-sensors-ddr5=1.3
+	conflicts = asus-ec-sensors-ddr5
+	backup = etc/sensors.d/asus-z690.conf
+	source = asus-ec-sensors.c
+	source = dkms.conf
+	source = Makefile
+	source = asus-z690-sensors.conf
+	source = asus-ec-sensors.modules-load.conf
+	source = nct6775.modules-load.conf
+	sha256sums = 9f271b91906d93a6e0f96e8d50cea1b02208264e77ca297be1713da5811de1e6
+	sha256sums = b2bb7631564cd44be558c41bd816ee6d7242d9ff7503bbd5868f784cab3774f5
+	sha256sums = 9b879c96382fc1e50967fda2b59a88f8fa7188fbb96167ba5c81c097245944b1
+	sha256sums = b266edc56ff9d35b805767c43697bf15d76f25e83c72ea7f707cc88efdc39f22
+	sha256sums = 0f3437cc58984cf4c809916512e266b01773df0b1fa4085243c3fe1a8022da79
+	sha256sums = be62ed7cff83326735e1a7a7f4452828f1447065c727227deaa242cb64e95f8c
+
+pkgname = asus-ec-sensors-ddr5-dkms
