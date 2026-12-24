@@ -20,16 +20,14 @@ python-pywalfox
 spoofdpi
 visual-studio-code-bin
 localsend
-openrgb-git
 brave-origin-bin
 
 # --- Self-maintained packages (local:) ---
 local: linux-arisa
 local: arisa-meta
+local: asus-ec-sensors-ddr5-dkms
 local: ttf-ms-win11-base
-local: ventoy
 local: zalo-for-linux-bin
-local: lianli-linux-git
 local: anifetch-cli
 local: ttf-vietnamese-tcvn3
 local: ttf-vietnamese-vni
