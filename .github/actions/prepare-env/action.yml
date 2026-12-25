@@ -84,17 +84,40 @@ runs:
         # Add the [arisa] custom repo only if the DB is actually published.
         # Absence (first run) or an unrecoverable error just skips the repo;
         # pacman -Syu below remains the real gate for the job.
+        assets="$(mktemp)"
         if retry_gh "check release DB" gh release view "$RELEASE_TAG" \
-            --repo "${{ github.repository }}" --json assets \
-            -q '.assets[].name' \
-            | grep -qx "${REPO_DB_NAME}.db"; then
+              --repo "${{ github.repository }}" --json assets \
+              -q '.assets[].name' > "$assets" \
+            && grep -qx "${REPO_DB_NAME}.db" "$assets"; then
           {
             echo ""
             echo "[${REPO_DB_NAME}]"
             echo SigLevel = Optional TrustAll
             echo "Server = https://github.com/${{ github.repository }}/releases/download/$RELEASE_TAG"
           } >> /etc/pacman.conf
+
+          # Publish now signs the database (arisa.db.sig). Without the key in
+          # the keyring, pacman asks "Import PGP key ...? [Y/n]" and aborts
+          # under --noconfirm. Import the published public key up front so
+          # the sync below verifies non-interactively.
+          if grep -qx "${REPO_DB_NAME}.gpg" "$assets"; then
+            keydir="$(mktemp -d)"
+            retry_gh "download signing key" gh release download "$RELEASE_TAG" \
+              --repo "${{ github.repository }}" --pattern "${REPO_DB_NAME}.gpg" \
+              --dir "$keydir" --clobber
+            keyfile="$keydir/${REPO_DB_NAME}.gpg"
+            pacman-key --add "$keyfile"
+            fpr="$(gpg --show-keys --with-colons "$keyfile" \
+              | awk -F: '$1 == "fpr" { print $10; exit }')"
+            if [[ -z "$fpr" ]]; then
+              echo "::error::could not read fingerprint from $keyfile"
+              exit 1
+            fi
+            retry_cmd "lsign signing key" 3 pacman-key --lsign-key "$fpr"
+            rm -rf "$keydir"
+          fi
         fi
+        rm -f "$assets"
 
         # 6 attempts, 5s→160s backoff (~5.3 min) so a multi-minute network
         # outage (all mirrors + AUR unreachable on 2026-09-17) does not kill
