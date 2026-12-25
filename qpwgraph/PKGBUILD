@@ -5,7 +5,7 @@
 # blocks curl/wget/CI archive downloads. GitHub tag content is identical.
 _pkgname=qpwgraph
 pkgname=$_pkgname
-pkgver=1.0.3
+pkgver=1.1.0
 pkgrel=1
 pkgdesc='PipeWire Graph Qt GUI Interface'
 arch=('x86_64')
@@ -26,7 +26,7 @@ makedepends=(
     'pipewire'
 )
 source=("${_pkgname}-${pkgver}.tar.gz::https://github.com/rncbc/${_pkgname}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('52561dc16f297ea235ed1c3df0e4fa1e4f9c33f825b994c303218f45fb105ce9')
+sha256sums=('32e4efe5973aedd1cfc3be60f62b9694c057ab3e6f8041b5a8db80a82a3548d3')
 
 build() {
     cmake -B build -G Ninja \
