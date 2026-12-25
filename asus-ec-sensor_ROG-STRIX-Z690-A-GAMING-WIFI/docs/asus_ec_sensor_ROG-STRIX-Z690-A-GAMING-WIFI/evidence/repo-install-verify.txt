@@ -1,0 +1,36 @@
+# Repo install verification after PR #501 publish — 2026-12-25 ~11:54 (kernel 7.4.0-3-cachyos)
+# Release asset: asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI-1.3-3-x86_64.pkg.tar.zst (15336 bytes)
+# Old 1.3-1 asset deleted; run 51726066142 conclusion=success
+
+## DB signature (manual gpg with arisa.gpg)
+gpg:                using EDDSA key BD8284BAEE6197CF2EC59839A3C506C20357176E
+gpg: Good signature from "arisa-repo <arisa@localhost>" [unknown]
+key fingerprint:  BD82 84BA EE61 97CF 2EC5 9839 A3C5 06C2 0357 176E
+
+## Package asset hash vs pkg-hashes-from-release.txt
+downloaded: 47b04a4f90ef5a2c8eb51cbb6322f37648a96af8e93265f0d8620457eb6085a7
+manifest  : 47b04a4f90ef5a2c8eb51cbb6322f37648a96af8e93265f0d8620457eb6085a7
+release assets have NO .sig for this package (only DB .sig: arisa.db.tar.gz.sig / arisa.files.tar.gz.sig)
+local /etc/pacman.conf: [arisa] SigLevel = Optional DatabaseOptional
+pacman-key list-keys: arisa key not imported (pacman did NOT enforce DB signature; manual gpg check = Good)
+
+## Install (pkexec pacman -Sy && pacman -S --noconfirm ...)
+3829:[2026-12-25T11:54:03+0700] [PACMAN] Running 'pacman -Sy --noconfirm'
+3831:[2026-12-25T11:54:05+0700] [PACMAN] Running 'pacman -S --noconfirm asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI'
+3832:[2026-12-25T11:54:06+0700] [ALPM] running '70-dkms-upgrade.hook'...
+3836:[2026-12-25T11:54:07+0700] [ALPM] reinstalled asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI (1.3-3)
+3838:[2026-12-25T11:54:07+0700] [ALPM-SCRIPTLET] >>> Hook 75-asus-ec-sensor.hook sẽ nạp asus_ec_sensors/nct6775 và áp giới hạn nct6798 sau khi DKMS build xong.
+3846:[2026-12-25T11:54:08+0700] [ALPM] running '70-dkms-install.hook'...
+3851:[2026-12-25T11:54:20+0700] [ALPM] running '75-asus-ec-sensor.hook'...
+3852:[2026-12-25T11:54:20+0700] [ALPM-SCRIPTLET] asus-ec-sensor: nct6798 limits applied
+
+## Post-install state
+pacman -Q: asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI 1.3-3
+pacman -Qkk: asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI: 25 total files, 0 altered files
+unit: enabled / active
+lm_sensors.service: disabled
+hwmon: /sys/class/hwmon/hwmon3
+in1_min=904 in1_max=1104 in2_min=2976 in2_max=3632 in3_min=2976 in3_max=3632 in4_min=904 in4_max=1104 in7_min=2976 in7_max=3632 in8_min=2704 in8_max=3632 
+in1_alarm=0 in2_alarm=0 in3_alarm=0 in4_alarm=0 in7_alarm=0 in8_alarm=0 
+sensors ALARM lines: 0
+failed relevant units: none (fcitx5-lotus-server unrelated, pre-existing)
