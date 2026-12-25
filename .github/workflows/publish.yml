@@ -175,12 +175,14 @@ jobs:
           fi
           repo-add "${SIGN_ARGS[@]}" "${REPO_DB_NAME}.db.tar.gz" "${ALL_PKGS[@]}"
 
-          # repo-add signs the .tar.gz archives, but pacman actually fetches the
-          # short names (arisa.db / arisa.files) and verifies arisa.db.sig /
-          # arisa.files.sig. Publish matching copies so DatabaseRequired works.
+          # repo-add links arisa.db.sig / arisa.files.sig to the .tar.gz.sig
+          # files itself; only create a real copy when an older repo-add did
+          # not (plain `cp` fails with "are the same file" on the symlink).
           for ext in db files; do
-            if [[ -f "${REPO_DB_NAME}.${ext}.tar.gz.sig" ]]; then
-              cp -f "${REPO_DB_NAME}.${ext}.tar.gz.sig" "${REPO_DB_NAME}.${ext}.sig"
+            sig="${REPO_DB_NAME}.${ext}.tar.gz.sig"
+            short="${REPO_DB_NAME}.${ext}.sig"
+            if [[ -f "$sig" && ! -e "$short" ]]; then
+              cp -f "$sig" "$short"
             fi
           done
 
