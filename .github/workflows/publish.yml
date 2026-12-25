@@ -175,6 +175,15 @@ jobs:
           fi
           repo-add "${SIGN_ARGS[@]}" "${REPO_DB_NAME}.db.tar.gz" "${ALL_PKGS[@]}"
 
+          # repo-add signs the .tar.gz archives, but pacman actually fetches the
+          # short names (arisa.db / arisa.files) and verifies arisa.db.sig /
+          # arisa.files.sig. Publish matching copies so DatabaseRequired works.
+          for ext in db files; do
+            if [[ -f "${REPO_DB_NAME}.${ext}.tar.gz.sig" ]]; then
+              cp -f "${REPO_DB_NAME}.${ext}.tar.gz.sig" "${REPO_DB_NAME}.${ext}.sig"
+            fi
+          done
+
           # Hash manifest keyed by SOURCE package name (strip
           # -pkgver-pkgrel-arch): build-one-package looks up REPO_HASH via
           # awk '$1==pkg' with pkg = the source directory name.
@@ -278,7 +287,8 @@ jobs:
           fi
 
           # Upload DB signatures (created by repo-add --sign) if present
-          for sig in "${REPO_DB_NAME}.db.tar.gz.sig" "${REPO_DB_NAME}.files.tar.gz.sig"; do
+          for sig in "${REPO_DB_NAME}.db.tar.gz.sig" "${REPO_DB_NAME}.files.tar.gz.sig" \
+                     "${REPO_DB_NAME}.db.sig" "${REPO_DB_NAME}.files.sig"; do
             if [[ -f "$sig" ]]; then
               echo "Uploading signature $sig (atomic switch)..."
               retry 3 gh release upload "$TAG" "$sig" --repo "$REPO" --clobber
@@ -363,7 +373,7 @@ jobs:
             echo "$f"
           done > /tmp/current-pkgs.txt
 
-          DB_FILES=("${REPO_DB_NAME}.db" "${REPO_DB_NAME}.db.tar.gz" "${REPO_DB_NAME}.files" "${REPO_DB_NAME}.files.tar.gz" "${REPO_DB_NAME}.db.tar.gz.sig" "${REPO_DB_NAME}.files.tar.gz.sig")
+          DB_FILES=("${REPO_DB_NAME}.db" "${REPO_DB_NAME}.db.tar.gz" "${REPO_DB_NAME}.files" "${REPO_DB_NAME}.files.tar.gz" "${REPO_DB_NAME}.db.tar.gz.sig" "${REPO_DB_NAME}.files.tar.gz.sig" "${REPO_DB_NAME}.db.sig" "${REPO_DB_NAME}.files.sig")
           HASH_MANIFESTS=("pkg-hashes.txt" "pkg-hashes-from-release.txt" "arisa.gpg")
 
           # Build keep list

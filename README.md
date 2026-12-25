@@ -37,11 +37,21 @@ grep -o 'x86-64-v[0-9]' /proc/cpuinfo | sort -u
 
 ```ini
 [arisa]
-SigLevel = Optional DatabaseOptional
+SigLevel = Optional DatabaseRequired
 Server = https://github.com/slimulv1/arisa-repo/releases/download/repository
 ```
 
-**Bước 2 — Đồng bộ và cài:**
+**Bước 2 — Import khóa ký database (một lần):**
+
+```bash
+curl -LO https://github.com/slimulv1/arisa-repo/releases/download/repository/arisa.gpg
+sudo pacman-key --add arisa.gpg
+sudo pacman-key --lsign-key BD8284BAEE6197CF2EC59839A3C506C20357176E
+```
+
+Chưa import khóa → `pacman -Sy` báo `arisa: missing required signature`.
+
+**Bước 3 — Đồng bộ và cài:**
 
 ```bash
 sudo pacman -Sy
@@ -68,7 +78,7 @@ sudo pacman-key --add arisa.gpg
 sudo pacman-key --lsign-key BD8284BAEE6197CF2EC59839A3C506C20357176E
 ```
 
-Muốn bắt buộc kiểm tra chữ ký, đổi `SigLevel = Required DatabaseOptional` trong block `[arisa]`.
+Database kho **bắt buộc** có chữ ký hợp lệ (`DatabaseRequired`): `pacman -Sy` verify `arisa.db` bằng key đã import ở Bước 2; thiếu khóa hoặc `.db.sig` không khớp → từ chối sync. Package cá nhân chưa ký (`Optional`), nên cài đặt vẫn chạy mà không cần `pacman-key` ký lại từng gói.
 
 ## Nguyên lý hoạt động
 
@@ -148,7 +158,7 @@ packages.txt
 
 ## Bảo mật
 
-- **Chữ ký GPG**: `SigLevel = Optional DatabaseOptional` — DB ký bằng key riêng (fingerprint `BD8284BAEE6197CF2EC59839A3C506C20357176E`, public key `arisa.gpg` đính kèm release). Không có secret `GPG_PRIVATE_KEY` → DB publish không ký (không chặn cài). Chính sách 2 lớp: TLS HTTPS + GPG.
+- **Chữ ký GPG**: `SigLevel = Optional DatabaseRequired` — DB (`arisa.db`/`arisa.files`) ký bằng key riêng; publish upload kèm `arisa.db.sig`/`arisa.files.sig` + `.tar.gz.sig` + public key `arisa.gpg` (fingerprint `BD8284BAEE6197CF2EC59839A3C506C20357176E`). Người dùng phải import/lsign key thì `pacman -Sy` mới nhận DB; package chưa ký vẫn cài được (`Optional`). Không có secret `GPG_PRIVATE_KEY` → DB publish không ký (người dùng `DatabaseRequired` sẽ báo `missing required signature`). Chính sách 2 lớp: TLS HTTPS + GPG.
 - **Actions pin theo commit SHA** (kèm comment `# vX`); Dependabot tự mở PR khi upstream tag dịch chuyển — runner không bao giờ chạy code bị đổi ngoài ý muốn.
 - **Nguồn build được pin**: `makepkg.conf`/`rust.conf` từ CachyOS `docker-makepkg` @ commit cố định, **bake vào image lúc build** (không tải runtime mỗi job); image tiêu thụ **pin theo digest bất biến** — `:latest` chỉ được promote sau khi smoke-test đạt.
 - **Auto-merge có guard**: PR `aur-sync` chỉ được tự merge khi chỉ đụng thư mục package (hoặc `packages.txt`) — `.github/`, `docker/`, README... nằm ngoài phạm vi.
