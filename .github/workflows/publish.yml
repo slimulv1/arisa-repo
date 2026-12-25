@@ -37,7 +37,7 @@ jobs:
   publish:
     name: Publish Packages to Release
     runs-on: ubuntu-latest
-    container: ghcr.io/slimulv1/arisa-build@sha256:058b7eb08f030f34b8b164f6c0c15f122689a819156051a13a33be23c93172d2
+    container: ghcr.io/slimulv1/arisa-build@sha256:538828470f7a239f331d9139a296477c42b4f26158c31608329286b85bc8ec5e
     timeout-minutes: 30
     environment: arisa-production
     steps:
