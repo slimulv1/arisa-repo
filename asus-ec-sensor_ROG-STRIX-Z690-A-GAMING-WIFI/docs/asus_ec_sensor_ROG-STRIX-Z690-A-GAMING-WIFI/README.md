@@ -20,7 +20,7 @@ Ngày thực hiện: 2026-12-24; cập nhật gói `1.3-3`: 2026-12-25.
 | Kernel lúc đo | `7.4.0-2-cachyos` (24/12), `7.4.0-3-cachyos` (25/12), SecureBoot tắt |
 | ACPI mutex bảo vệ EC | `\RMTW.ASMX` (giống bản D4 và Z690-E) |
 | DKMS local | `asus-ec-sensors-ddr5` 1.3; `dkms status` 25/12: installed cho `6.18.68-1-cachyos-lts`, `7.4.0-3-cachyos` (trước đó có `7.4.0-2-cachyos`, `7.3.10-lqx1-1-arisa`) |
-| Gói pacman trên host | `asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI` `1.3-3`, cài 25/12 từ bản build local (chưa ký; chờ publish để cài lại từ repo); `asus-ec-sensor-z690-limits.service` vendor-enabled (đã verify chạy lúc boot sau reboot 11:34:35); `lm_sensors.service` (global) **disabled** |
+| Gói pacman trên host | `asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI` `1.3-3`, cài 25/12 từ bản build local rồi **reinstall 11:54 từ release `repository`** sau khi publish (DB `arisa.db.tar.gz.sig` verify tay `Good signature` bằng `arisa.gpg`; asset pkg không có `.sig`); `asus-ec-sensor-z690-limits.service` vendor-enabled (đã verify chạy lúc boot sau reboot 11:34:35); `lm_sensors.service` (global) **disabled** |
 | lm_sensors | `1:3.6.2-1.1` (repo `cachyos-extra-v3`) |
 
 ## Cảm biến đã kiểm chứng (`verified`)
@@ -270,8 +270,9 @@ exit 0, limits trong sysfs đúng, 6/6 `inX_alarm = 0`, 0 dòng ALARM.
 Chưa test trên máy hoàn toàn sạch (chưa có `/var/lib/dkms/...`): khi đó hook 70 build
 module rồi hook 75 mới `modprobe` được; cơ chế thứ tự đã được chứng minh bằng log
 (75 chạy sau 70) nhưng lần cài đầu hoàn toàn mới là `inferred`.
-`unknown`: chưa cài bản có chữ ký từ repo sau khi publish; chưa test chroot/offline thực tế.
-(Boot-time unit đã được xác nhận bằng reboot thật 11:34:35, xem mục trên.)
+`unknown`: chưa test chroot/offline thực tế; chưa test cài trên máy hoàn toàn sạch.
+(Boot-time unit đã được xác nhận bằng reboot thật 11:34:35, xem mục trên. Reinstall 1.3-3 từ
+release `repository` đã được xác nhận 25/12 11:54 — xem `evidence/repo-install-verify.txt`.)
 
 Lưu ý đã kiểm chứng (`verified`):
 
@@ -306,8 +307,14 @@ Lưu ý đã kiểm chứng (`verified`):
   - `lm_sensors.service` global đã disable (gỡ symlink `/etc` do bản thử nghiệm 1.3-2 tạo);
     `asus-ec-sensor-z690-limits.service` enabled; đã `systemctl start` thử thành công
     (xem mục trên).
-  - Sau khi publish, cài lại bản có chữ ký từ repo (cùng version → pacman reinstall):
-    `sudo pacman -S --noconfirm asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI`.
+  - Sau khi publish, cài lại bản từ repo (cùng version → pacman reinstall): đã làm 25/12 11:54,
+    `pacman -Sy` → `pacman -S --noconfirm asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI` exit 0;
+    asset sha256 `47b04a4f…85a7` khớp `pkg-hashes-from-release.txt`; log `reinstalled ... (1.3-3)`
+    → `70-dkms-install.hook` → `75-asus-ec-sensor.hook` 11:54:20 in `nct6798 limits applied`;
+    `pacman -Qkk` 25 file 0 altered; limits/alarms đúng; `sensors` 0 dòng ALARM
+    (`evidence/repo-install-verify.txt`). Lưu ý: asset pkg **không có `.sig`**; chỉ DB có chữ ký
+    và `[arisa] SigLevel = Optional DatabaseOptional` + key arisa chưa import vào `pacman-key`
+    nên pacman không enforce chữ ký DB (mình verify tay bằng `gpg` = `Good signature`).
 
 Trình tự dọn dẹp host đã thực hiện 25/12 (root):
 
@@ -322,7 +329,8 @@ sudo mv /etc/modules-load.d/nct6775.conf /etc/modules-load.d/nct6775.conf.manual
 sudo pacman -U --noconfirm /tmp/opencode/build-asus/asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI-1.3-3-x86_64.pkg.tar.zst
 # 5) Áp limit thủ công (hook đã tự áp; lệnh này để kiểm tra lại)
 sudo /usr/lib/asus-ec-sensor/apply-settings.sh
-# 6) Sau khi publish: thay bằng bản từ repo có chữ ký
+# 6) Sau khi publish: cài lại bản từ repo (đã làm 25/12 11:54; DB sig verify tay Good, pkg unsigned)
+sudo pacman -Sy --noconfirm
 sudo pacman -S --noconfirm asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI
 ```
 
@@ -347,6 +355,7 @@ thành công 25/12 (`evidence/auto-setup-verify.txt`).
 | `evidence/nct6798-sysfs-limits.txt` | Giới hạn/alarm trong sysfs sau `sensors -s` (25/12) |
 | `evidence/auto-setup-verify.txt` | Log nâng cấp 1.3-3 + hook 75 + unit riêng enabled/start (25/12) |
 | `evidence/post-reboot-verify.txt` | Kiểm chứng sau reboot thật 11:34:35: unit chạy lúc boot, limits đúng, 0 ALARM |
+| `evidence/repo-install-verify.txt` | Kiểm chứng reinstall 1.3-3 từ release `repository` 25/12 11:54: DB sig Good, sha256 khớp manifest, hook 75 chạy, state OK |
 
 File trong gói (ngoài thư mục `docs/`): `asus-ec-sensor-apply.sh` →
 `/usr/lib/asus-ec-sensor/apply-settings.sh`; `75-asus-ec-sensor.hook` →
@@ -365,10 +374,15 @@ File trong gói (ngoài thư mục `docs/`): `asus-ec-sensor-apply.sh` →
   `.INSTALL`, hook DKMS + hook 75 + initramfs, helper `apply-settings.sh`, unit riêng
   `asus-ec-sensor-z690-limits.service` (vendor-enabled, `systemd-analyze verify` rc=0,
   `systemctl start` exit 0; reboot thật 11:34:35 xác nhận unit tự chạy lúc boot
-  (`ExecMainStatus=0`) và limits còn đúng). **Chưa** kiểm chứng: cài bản có chữ ký từ repo
-  sau publish; lần cài đầu trên máy hoàn toàn chưa có DKMS (`inferred` từ thứ tự log
-  70→75); chroot/offline thực tế (helper có guard `systemd-detect-virt --chroot`, chưa
-  chạy thử trong chroot).
+  (`ExecMainStatus=0`) và limits còn đúng), và reinstall 1.3-3 từ release `repository`
+  11:54 (`evidence/repo-install-verify.txt`). **Chưa** kiểm chứng: lần cài đầu trên máy
+  hoàn toàn chưa có DKMS (`inferred` từ thứ tự log 70→75); chroot/offline thực tế (helper
+  có guard `systemd-detect-virt --chroot`, chưa chạy thử trong chroot).
+- Chữ ký repo: asset pkg **không có `.sig`**; chỉ DB có `arisa.db.tar.gz.sig`/`arisa.files.tar.gz.sig`.
+  `[arisa]` trong `/etc/pacman.conf` đặt `SigLevel = Optional DatabaseOptional` và key
+  `arisa-repo <arisa@localhost>` (fingerprint `BD82 84BA EE61 97CF 2EC5 9839 A3C5 06C2 0357 176E`)
+  chưa có trong `pacman-key`, nên **pacman không enforce chữ ký DB**; mình verify tay DB
+  sig bằng `gpg` + `arisa.gpg` = `Good signature` (25/12).
 - Mapping NCT6798D cho đúng bo Z690-A (`in5`, `in9–in14`, `fan1–fan7`/`pwm1–pwm7` ngoài
   `fan7` AIO_Pump) vẫn `unknown`: không có nguồn công khai nào cho model này.
 - `systemctl preset-all` với preset mặc định `disable *` có thể tắt vendor-enabled unit
