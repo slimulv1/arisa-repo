@@ -6,11 +6,12 @@
 _dkmsname=asus-ec-sensors-ddr5
 pkgname=asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI
 pkgver=1.3
-pkgrel=1
+pkgrel=3
 pkgdesc='ACPI EC hwmon driver for ASUS ROG STRIX Z690-A GAMING WIFI (DDR5) with nct6775 auto-config (DKMS)'
 arch=('x86_64')
 url='https://github.com/slimulv1/arisa-repo/tree/main/asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI'
 license=('GPL-2.0-or-later')
+install='asus-ec-sensor.install'
 depends=('dkms' 'lm_sensors')
 makedepends=()
 optdepends=(
@@ -29,14 +30,22 @@ source=(
   'asus-z690-sensors.conf'
   'asus-ec-sensors.modules-load.conf'
   'nct6775.modules-load.conf'
+  'asus-ec-sensor.install'
+  'asus-ec-sensor-apply.sh'
+  '75-asus-ec-sensor.hook'
+  'asus-ec-sensor-z690-limits.service'
 )
 sha256sums=(
   '9f271b91906d93a6e0f96e8d50cea1b02208264e77ca297be1713da5811de1e6'
   'b2bb7631564cd44be558c41bd816ee6d7242d9ff7503bbd5868f784cab3774f5'
   '9b879c96382fc1e50967fda2b59a88f8fa7188fbb96167ba5c81c097245944b1'
-  'b266edc56ff9d35b805767c43697bf15d76f25e83c72ea7f707cc88efdc39f22'
+  '70e63bc1dfaf5be83a4b127a28a98d88f5b60c584345a918fa4bddc318027bec'
   '0f3437cc58984cf4c809916512e266b01773df0b1fa4085243c3fe1a8022da79'
   'be62ed7cff83326735e1a7a7f4452828f1447065c727227deaa242cb64e95f8c'
+  '1ea3f0edf29979ccf2a4756467eb2ec8f4db73cf0a567a84e831ad79c728254a'
+  '6f877eaf58b103aef7bdf0777cb654e35fe960043b2f1579150823c91698087e'
+  '32bb07600b72a033082e3781247aa4986179c95291f8229f981d6686e1aaf5bf'
+  'c8d80ea13b6af26ef0108f5b82b8a6ab853a04530f62b4ba335216a1ff001a4d'
 )
 
 package() {
@@ -52,4 +61,15 @@ package() {
     "$pkgdir/usr/lib/modules-load.d/nct6775.conf"
   install -Dm644 asus-z690-sensors.conf \
     "$pkgdir/etc/sensors.d/asus-z690.conf"
+  install -Dm755 asus-ec-sensor-apply.sh \
+    "$pkgdir/usr/lib/asus-ec-sensor/apply-settings.sh"
+  install -Dm644 75-asus-ec-sensor.hook \
+    "$pkgdir/usr/share/libalpm/hooks/75-asus-ec-sensor.hook"
+
+  install -Dm644 asus-ec-sensor-z690-limits.service \
+    "$pkgdir/usr/lib/systemd/system/asus-ec-sensor-z690-limits.service"
+  # Vendor symlink: enabled by default, pacman-owned (no systemctl needed at install time).
+  install -dm755 "$pkgdir/usr/lib/systemd/system/multi-user.target.wants"
+  ln -s ../asus-ec-sensor-z690-limits.service \
+    "$pkgdir/usr/lib/systemd/system/multi-user.target.wants/asus-ec-sensor-z690-limits.service"
 }

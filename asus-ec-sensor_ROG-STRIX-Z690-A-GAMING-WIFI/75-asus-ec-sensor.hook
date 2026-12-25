@@ -1,0 +1,16 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Path
+Target = etc/sensors.d/asus-z690.conf
+Target = usr/lib/modules-load.d/asus-ec-sensors.conf
+Target = usr/lib/modules-load.d/nct6775.conf
+Target = usr/src/asus-ec-sensors-ddr5-*/dkms.conf
+Target = usr/lib/modules/*/build/include/
+
+[Action]
+Description = Applying asus-ec-sensor nct6798 sensor limits...
+Depends = dkms
+Depends = lm_sensors
+When = PostTransaction
+Exec = /usr/lib/asus-ec-sensor/apply-settings.sh

@@ -1,0 +1,9 @@
+# sysfs sau khi chay 'sensors -c asus-z690-sensors.conf -s' (2026-12-25, kernel 7.4.0-3-cachyos)
+in0  input=744   min=0     max=1744  alarm=0
+in1  input=992   min=904   max=1104  alarm=0
+in2  input=3408  min=2976  max=3632  alarm=0
+in3  input=3264  min=2976  max=3632  alarm=0
+in4  input=1000  min=904   max=1104  alarm=0
+in7  input=3408  min=2976  max=3632  alarm=0
+in8  input=3200  min=2704  max=3632  alarm=0
+# cap nhat sau ~2s (alarm latched duoc xoa khi doc lai)
