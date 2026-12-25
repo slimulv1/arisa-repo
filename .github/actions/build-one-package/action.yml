@@ -145,7 +145,17 @@ runs:
 
           # Reproducible makepkg: pin builddate/mtimes to the commit timestamp so
           # rebuilding the same commit produces the same package hash.
-          SOURCE_DATE_EPOCH="$(git -C "$GITHUB_WORKSPACE" log -1 --format=%ct 2>/dev/null || date +%s)"
+          # prepare-env chowns the workspace to builder while this step runs as
+          # root, and checkout's safe.directory lives only in a temporary HOME,
+          # so git would abort with "dubious ownership" and the fallback below
+          # would silently pin "now" instead of the commit. Trust this path.
+          epoch_err="$(mktemp)"
+          if ! SOURCE_DATE_EPOCH="$(git -c safe.directory="$GITHUB_WORKSPACE" -C "$GITHUB_WORKSPACE" log -1 --format=%ct 2>"$epoch_err")" \
+              || [[ ! "$SOURCE_DATE_EPOCH" =~ ^[0-9]+$ ]]; then
+            echo "::warning::cannot read commit timestamp ($(tr '\n' ' ' < "$epoch_err")); pinning SOURCE_DATE_EPOCH to current time"
+            SOURCE_DATE_EPOCH="$(date +%s)"
+          fi
+          rm -f "$epoch_err"
           echo "SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH"
 
           sudo -u builder bash -lc "export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}; ${CCACHE_BOOTSTRAP}cd '$GITHUB_WORKSPACE/$PKG' && paru $PARU_FLAGS '$GITHUB_WORKSPACE/$PKG'" || true
