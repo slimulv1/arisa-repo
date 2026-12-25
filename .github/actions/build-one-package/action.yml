@@ -143,7 +143,12 @@ runs:
             CCACHE_BOOTSTRAP="export PATH=/usr/lib/ccache/bin:\$PATH; export CCACHE_DIR='${CCACHE_DIR}'; "
           fi
 
-          sudo -u builder bash -lc "${CCACHE_BOOTSTRAP}cd '$GITHUB_WORKSPACE/$PKG' && paru $PARU_FLAGS '$GITHUB_WORKSPACE/$PKG'" || true
+          # Reproducible makepkg: pin builddate/mtimes to the commit timestamp so
+          # rebuilding the same commit produces the same package hash.
+          SOURCE_DATE_EPOCH="$(git -C "$GITHUB_WORKSPACE" log -1 --format=%ct 2>/dev/null || date +%s)"
+          echo "SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH"
+
+          sudo -u builder bash -lc "export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}; ${CCACHE_BOOTSTRAP}cd '$GITHUB_WORKSPACE/$PKG' && paru $PARU_FLAGS '$GITHUB_WORKSPACE/$PKG'" || true
           if ls "$PKG"/*.pkg.tar.zst >/dev/null 2>&1; then
             mv "$PKG"/*.pkg.tar.zst output/
             echo "Build OK: $PKG"
