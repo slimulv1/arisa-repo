@@ -1,0 +1,32 @@
+nct6798-isa-0290
+Adapter: ISA adapter
+Vcore:       744.00 mV (min =  +0.00 V, max =  +1.74 V)
++5V:           4.96 V  (min =  +4.52 V, max =  +5.52 V)
+AVCC:          3.41 V  (min =  +2.98 V, max =  +3.63 V)
++3.3V:         3.26 V  (min =  +2.98 V, max =  +3.63 V)
++12V:         12.00 V  (min = +10.85 V, max = +13.25 V)
+3VSB:          3.41 V  (min =  +2.98 V, max =  +3.63 V)
+Vbat:          3.20 V  (min =  +2.70 V, max =  +3.63 V)
+fan1:         568 RPM  (min =    0 RPM)
+fan2:         688 RPM  (min =    0 RPM)
+fan3:           0 RPM  (min =    0 RPM)
+fan4:         556 RPM  (min =    0 RPM)
+fan5:           0 RPM  (min =    0 RPM)
+fan6:         585 RPM  (min =    0 RPM)
+AIO_Pump:    3146 RPM  (min =    0 RPM)
+Motherboard:  +38.0°C  (high = +80.0°C, hyst = +75.0°C)
+                       (crit = +125.0°C)  sensor = thermistor
+CPU_SuperIO:  +39.5°C  (high = +80.0°C, hyst = +75.0°C)
+                       (crit = +125.0°C)  sensor = thermistor
+CPU_PECI:     +37.0°C  (high = +98.0°C, hyst = +95.0°C)
+Chipset_PCH:  +67.0°C  
+pwm1:             24%  (mode = pwm)  MANUAL CONTROL
+pwm2:             28%  (mode = pwm)  MANUAL CONTROL
+pwm3:             29%  (mode = pwm)  MANUAL CONTROL
+pwm4:             22%  (mode = pwm)  MANUAL CONTROL
+pwm5:             78%  (mode = pwm)  MANUAL CONTROL
+pwm6:             24%  (mode = pwm)  MANUAL CONTROL
+pwm7:            128%  (mode = pwm)
+intrusion0:  OK
+beep_enable: disabled
+

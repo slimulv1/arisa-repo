@@ -1,0 +1,14 @@
+post_install() {
+  echo ">>> asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI: đã cài /etc/sensors.d/asus-z690.conf"
+  echo ">>> Hook 75-asus-ec-sensor.hook sẽ nạp asus_ec_sensors/nct6775 và áp giới hạn nct6798 sau khi DKMS build xong."
+  echo ">>> Giới hạn được áp lại mỗi lần boot bởi asus-ec-sensor-z690-limits.service (vendor-enabled)."
+  echo ">>> Áp thủ công nếu cần: sudo /usr/lib/asus-ec-sensor/apply-settings.sh"
+}
+
+post_upgrade() {
+  post_install
+}
+
+pre_remove() {
+  echo ">>> asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI: module asus_ec_sensors đang nạp sẽ tồn tại tới khi reboot (hoặc sudo modprobe -r asus_ec_sensors)."
+}
