@@ -233,7 +233,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 240
     container:
-      image: ghcr.io/slimulv1/arisa-build@sha256:fa950c74f4de0f8a13fb3ba5cda09fd5f990ec58abcd4a948ae9b7ee8752961c
+      image: ghcr.io/slimulv1/arisa-build@sha256:7376567a9622ead2a0361a5d25090618b9e0d416d53f01d2c9792247b363ae65
     env:
       CCACHE_DIR: /tmp/ccache
     steps:
