@@ -171,7 +171,7 @@ packages.txt
 | Package               | Mô tả                                                        |
 | --------------------- | ------------------------------------------------------------ |
 | `linux-arisa`         | Kernel Liquorix (giữ 100% patch/config upstream `linux-lqx`, PDS scheduler, ZEN patches, localversion `-arisa`; gói `-headers`/`-docs`) |
-| `Linux-Yuki-Nagato`   | Kernel CachyOS (EEVDF + LTO thin, config đông lạnh từ `linux-nanoka` của my-arch-repo, rebrand 100% giữ nguyên build; gói `-headers`/`-nvidia-open`/`-r8125`, localversion `-Yuki-Nagato`, replaces `linux-nanoka`) |
+| `Linux-Yuki-Nagato`   | Kernel CachyOS machine-fit cho máy chính (i5-13600KF/RX 7700 XT/I225-V, x86-64-v3, EEVDF+LTO thin; không còn subpackage nvidia-open/r8125; asus_ec_sensors board Z690-A DDR5 vá in-tree + tích hợp sensors config/service, thay gói `asus-ec-sensor_…` độc lập) |
 | `arisa-meta`          | Meta-package: cài toàn bộ đội hình                          |
 | `asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI` | ASUS ROG STRIX Z690-A GAMING WIFI (DDR5): DKMS EC hwmon + nct6775 auto-load/labels |
 | `ttf-ms-win11-base`   | Font Windows 11 (Segoe UI, Consolas, Cascadia)               |

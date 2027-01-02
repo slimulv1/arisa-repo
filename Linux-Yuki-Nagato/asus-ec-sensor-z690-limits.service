@@ -1,0 +1,13 @@
+[Unit]
+Description=Apply lm_sensors limits for ASUS ROG STRIX Z690-A (nct6798)
+Documentation=https://github.com/slimulv1/arisa-repo/tree/main/asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI
+After=systemd-modules-load.service
+ConditionPathExists=/etc/sensors.d/asus-z690.conf
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=-/usr/bin/sensors -c /etc/sensors.d/asus-z690.conf -s
+
+[Install]
+WantedBy=multi-user.target
