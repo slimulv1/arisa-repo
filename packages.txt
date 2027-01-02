@@ -21,6 +21,7 @@ spoofdpi
 visual-studio-code-bin
 localsend
 brave-origin-bin
+yamis-icon-theme-git
 
 # --- Self-maintained packages (local:) ---
 local: linux-arisa
