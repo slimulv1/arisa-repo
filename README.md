@@ -181,9 +181,9 @@ packages.txt
 | `catppuccin-fcitx5-git` | Theme Catppuccin cho fcitx5 (`*rounded`, đóng băng)        |
 | `qpwgraph`            | Nối/điều phối luồng audio PipeWire (đóng băng)               |
 
-**AUR — mirror tự động (19):**
+**AUR — mirror tự động (20):**
 
-`amethyst-mod-manager`, `betterlockscreen`, `bibata-cursor-theme`, `brave-origin-bin`, `code-marketplace`, `cozette-otb`, `discord-ptb`, `evdi-dkms`, `fcitx5-lotus-git`, `hw-probe`, `libdockapp`, `light`, `localsend`, `python-libloot`, `python-pynput`, `python-pywal16`, `python-pywalfox`, `spoofdpi`, `visual-studio-code-bin`
+`amethyst-mod-manager`, `betterlockscreen`, `bibata-cursor-theme`, `brave-origin-bin`, `code-marketplace`, `cozette-otb`, `discord-ptb`, `evdi-dkms`, `fcitx5-lotus-git`, `hw-probe`, `libdockapp`, `light`, `localsend`, `python-libloot`, `python-pynput`, `python-pywal16`, `python-pywalfox`, `spoofdpi`, `visual-studio-code-bin`, `yamis-icon-theme-git`
 
 ## Fork cho riêng mình
 
