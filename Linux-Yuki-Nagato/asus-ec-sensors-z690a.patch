@@ -1,0 +1,50 @@
+--- a/drivers/hwmon/asus-ec-sensors.c
++++ b/drivers/hwmon/asus-ec-sensors.c
+@@ -397,6 +397,14 @@
+ };
+ 
+ static const struct ec_sensor_info sensors_family_intel_600[] = {
++	[ec_sensor_temp_chipset] =
++		EC_SENSOR("Chipset", hwmon_temp, 1, 0x00, 0x3a),
++	[ec_sensor_temp_cpu] =
++		EC_SENSOR("CPU", hwmon_temp, 1, 0x00, 0x3b),
++	[ec_sensor_temp_cpu_package] =
++		EC_SENSOR("CPU Package", hwmon_temp, 1, 0x00, 0x36),
++	[ec_sensor_temp_mb] =
++		EC_SENSOR("Motherboard", hwmon_temp, 1, 0x00, 0x3c),
+ 	[ec_sensor_temp_t_sensor] =
+ 		EC_SENSOR("T_Sensor", hwmon_temp, 1, 0x00, 0x3d),
+ 	[ec_sensor_temp_vrm] = EC_SENSOR("VRM", hwmon_temp, 1, 0x00, 0x3e),
+@@ -816,6 +824,23 @@
+ 	.family = family_intel_400_series,
+ };
+ 
++/* Arisa addition: DDR5 variant of ROG STRIX Z690-A GAMING WIFI.
++ * Verified by probing EC registers on the board (2026-12-24, 5-phase load test):
++ *   0x36 CPU Package - r=0.99 vs nct PECI / r=0.96 vs coretemp Package
++ *   0x3a Chipset     - phase means match nct PCH_CHIP_TEMP within 0.2 C
++ *   0x3c Motherboard - phase means match nct SYSTIN within 0.1 C
++ *   0x3d T_Sensor    - returns -ENODATA while header is unpopulated
++ *   0x3e VRM         - rises/decays with load (46 -> 48 C)
++ * Excluded: 0x3b (readings erratic: 29-56 C, dipped below idle after load),
++ * CPU_Opt/Water_Flow fans (0), Water_In (blank), Water_Out/Water_Block_In (static).
++ */
++static const struct ec_board_info board_info_strix_z690_a_gaming_wifi = {
++	.sensors = SENSOR_TEMP_CHIPSET | SENSOR_TEMP_CPU_PACKAGE |
++		SENSOR_TEMP_MB | SENSOR_TEMP_T_SENSOR | SENSOR_TEMP_VRM,
++	.mutex_path = ASUS_HW_ACCESS_MUTEX_RMTW_ASMX,
++	.family = family_intel_600_series,
++};
++
+ static const struct ec_board_info board_info_strix_z690_a_gaming_wifi_d4 = {
+ 	.sensors = SENSOR_TEMP_T_SENSOR | SENSOR_TEMP_VRM,
+ 	.mutex_path = ASUS_HW_ACCESS_MUTEX_RMTW_ASMX,
+@@ -986,6 +1011,8 @@
+ 					&board_info_strix_z490_f_gaming),
+ 	DMI_EXACT_MATCH_ASUS_BOARD_NAME("ROG STRIX Z490-F GAMING",
+ 					&board_info_strix_z490_f_gaming),
++	DMI_EXACT_MATCH_ASUS_BOARD_NAME("ROG STRIX Z690-A GAMING WIFI",
++					&board_info_strix_z690_a_gaming_wifi),
+ 	DMI_EXACT_MATCH_ASUS_BOARD_NAME("ROG STRIX Z690-A GAMING WIFI D4",
+ 					&board_info_strix_z690_a_gaming_wifi_d4),
+ 	DMI_EXACT_MATCH_ASUS_BOARD_NAME("ROG STRIX Z690-E GAMING WIFI",
