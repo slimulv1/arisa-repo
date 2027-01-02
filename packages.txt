@@ -25,6 +25,7 @@ yamis-icon-theme-git
 
 # --- Self-maintained packages (local:) ---
 local: linux-arisa
+local: Linux-Yuki-Nagato
 local: arisa-meta
 local: asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI
 local: ttf-ms-win11-base
