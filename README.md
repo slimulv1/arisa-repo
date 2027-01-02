@@ -123,7 +123,7 @@ Quy tắc vàng:
 - Build được trong container CachyOS x86-64-v3 (nghi ngờ → test bằng `makepkg` cục bộ).
 - Makedepends lạ → thêm vào `docker/build-image/Dockerfile` (`update-image.yml` tự rebuild image).
 - Sửa PKGBUILD nhớ in lại `.SRCINFO` — giữ hash-cache ổn định.
-- Kernel `linux-arisa` là case đặc biệt: build riêng ở `build-kernel.yml`, dùng ccache, tự bump version `linux-lqx` qua PR.
+- Kernel `linux-arisa` là case đặc biệt: build riêng ở `build-kernel.yml`, dùng ccache, tự bump version `linux-lqx` qua PR. `Linux-Yuki-Nagato` (CachyOS, rebrand từ `linux-nanoka`) thì build trong matrix thường của `build-packages.yml` bằng hash-cache — nâng cấp sau nếu cần ccache/auto-bump riêng.
 
 ## Kiến trúc CI/CD
 
@@ -166,11 +166,12 @@ packages.txt
 
 ## Danh sách package
 
-**Local — tự maintain (10):**
+**Local — tự maintain (11):**
 
 | Package               | Mô tả                                                        |
 | --------------------- | ------------------------------------------------------------ |
 | `linux-arisa`         | Kernel Liquorix (giữ 100% patch/config upstream `linux-lqx`, PDS scheduler, ZEN patches, localversion `-arisa`; gói `-headers`/`-docs`) |
+| `Linux-Yuki-Nagato`   | Kernel CachyOS (EEVDF + LTO thin, config đông lạnh từ `linux-nanoka` của my-arch-repo, rebrand 100% giữ nguyên build; gói `-headers`/`-nvidia-open`/`-r8125`, localversion `-Yuki-Nagato`, replaces `linux-nanoka`) |
 | `arisa-meta`          | Meta-package: cài toàn bộ đội hình                          |
 | `asus-ec-sensor_ROG-STRIX-Z690-A-GAMING-WIFI` | ASUS ROG STRIX Z690-A GAMING WIFI (DDR5): DKMS EC hwmon + nct6775 auto-load/labels |
 | `ttf-ms-win11-base`   | Font Windows 11 (Segoe UI, Consolas, Cascadia)               |

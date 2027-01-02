@@ -11,6 +11,7 @@ on:
       - 'packages.txt'
       - 'docker/**'
       - 'linux-arisa/**'
+      - 'Linux-Yuki-Nagato/**'
   workflow_dispatch: {}
 
 permissions:
